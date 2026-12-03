@@ -43,7 +43,7 @@ Every text change has to be made in both language files.
 
 ### Content editor (for the owner)
 
-The owner edits events, menu and prices, opening hours, contact details and the home page texts himself at **`/admin/`**, in Turkish, without touching code. Each save is a commit to this repository and Cloudflare Pages rebuilds the site in about 1–2 minutes. The layout can't be changed from there. Set-up steps and the owner's short guide: [`docs/cms-setup.md`](docs/cms-setup.md).
+The owner edits events, menu and prices, opening hours, contact details and the home page texts himself at **`/admin/`**, in Turkish, without touching code. Each save is a commit to this repository and Cloudflare rebuilds the site in about 1–2 minutes. The layout can't be changed from there. Set-up steps and the owner's short guide: [`docs/cms-setup.md`](docs/cms-setup.md).
 
 To use the editor locally: run `npm run dev`, open `http://localhost:4321/admin/` in Chrome or Edge, choose **Yerel Repo ile Çalış** and pick the project folder. It edits the files on disk directly.
 
@@ -59,8 +59,16 @@ Both the home page menu and the menu page update from this one file.
 
 ## Deploying
 
-The build output is a static folder, so any static host works. On Cloudflare Pages: build command `npm run build`, output directory `dist`.
+The site runs on Cloudflare as a Worker with static assets (`wrangler.jsonc`: serves `dist/`, unknown addresses get the 404 page). The Worker is connected to this GitHub repository, so every push to `main`, including the owner's saves in the editor, builds (`npm run build`) and deploys automatically. Browser caching rules are in `public/_headers`. The build output is a plain static folder, so any static host would also work.
+
+Build variables (set on the Worker under Settings → Build → Variables; for local builds copy `.env.example` to `.env`):
+
+| Variable | What for |
+|---|---|
+| `PUBLIC_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics (free, cookie-free visitor numbers). Empty or missing: no analytics script on the site. |
+
+Hand-over notes for the owner (Turkish), with accounts and contacts: [`HANDOFF.md`](HANDOFF.md).
 
 ## Status
 
-Accepted by the café; being finished for launch. Menu prices are taken from the café's menu boards. Several photos are temporary (some AI-generated, including the drink photos) and will be replaced with real photos of the café before launch. The evening programme in `content/events.json` is a demo with invented dates; the owner replaces it in the content editor. See the open items in `brief.md`.
+Ready for launch; waiting for the domain (`quadrocoffee.com`). Menu, prices, opening hours and the match programme are real and checked with the owner. Some photos are AI-edited versions of real café photos and will be replaced over time. Open items are in `brief.md`.

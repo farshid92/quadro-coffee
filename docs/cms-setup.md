@@ -11,13 +11,13 @@ The café owner edits the site's content himself at **https://<site>/admin/**, i
 
 The layout, design and code are not in the forms, so he can't break them. Menu sections are fixed (no adding, removing or reordering). Every save is a Git commit, so any change can be seen and undone in the repository history.
 
-How it works: Sveltia CMS is a free, open-source editor that runs in the browser (`public/admin/index.html` loads it from a CDN, pinned to one version; the forms are in `public/admin/config.yml`). It reads and writes the content files in the GitHub repository through the owner's GitHub account. Cloudflare Pages sees the commit and rebuilds the site, live in about 1–2 minutes. Uploaded photos are resized to 1600 px and converted to WebP in the browser before they're saved.
+How it works: Sveltia CMS is a free, open-source editor that runs in the browser (`public/admin/index.html` loads it from a CDN, pinned to one version; the forms are in `public/admin/config.yml`). It reads and writes the content files in the GitHub repository through the owner's GitHub account. Cloudflare sees the commit and rebuilds the site, live in about 1–2 minutes. Uploaded photos are resized to 1600 px and converted to WebP in the browser before they're saved.
 
 ## One-time set-up (developer)
 
 You need: the GitHub repository, a Cloudflare account, and about 30 minutes.
 
-1. **Deploy the site from GitHub on Cloudflare Pages** (if not done yet). Workers & Pages → Create → Pages → Connect to Git → `farshid92/quadro-coffee`. Build command `npm run build`, output directory `dist`. From then on, every push to `main` (including the owner's saves) deploys automatically.
+1. **Deploy the site from GitHub on Cloudflare** (if not done yet). Workers & Pages → Create → Import a repository → `farshid92/quadro-coffee`. Build command `npm run build`; `wrangler.jsonc` tells Cloudflare to serve the `dist` folder. From then on, every push to `main` (including the owner's saves) deploys automatically.
 
 2. **Deploy the sign-in helper.** GitHub sign-in needs a tiny server that keeps the OAuth secret; Sveltia provides one as a free Cloudflare Worker: https://github.com/sveltia/sveltia-cms-auth → "Deploy to Cloudflare". Note its URL, e.g. `https://sveltia-cms-auth.<your-subdomain>.workers.dev`.
 
