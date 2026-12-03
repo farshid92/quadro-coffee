@@ -51,6 +51,9 @@ const jsonLd = {
   })),
   sameAs: [business.instagram, business.facebook].filter(Boolean),
 };
+// Cloudflare Web Analytics (free, no cookies). The token comes from the build variable
+// PUBLIC_CF_ANALYTICS_TOKEN (Cloudflare → the Worker → Settings → Build → Variables); without it no script is added.
+const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -91,7 +94,10 @@ const jsonLd = {
     <link rel="alternate" hreflang="tr" href={trUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={trUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -120,5 +126,8 @@ const jsonLd = {
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">{t.nav.skip}</a>
     <slot />
     <WhatsAppButton lang={lang} />
+    {analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+    )}
   </body>
 </html>
